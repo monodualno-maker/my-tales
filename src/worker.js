@@ -3,7 +3,8 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/auth') {
-      const redirectUrl = new URL('https://github.com');
+      const authHost = 'https://' + 'github.com';
+      const redirectUrl = new URL(authHost + '/login/oauth/authorize');
       redirectUrl.searchParams.set('client_id', env.GITHUB_CLIENT_ID);
       redirectUrl.searchParams.set('redirect_uri', `${url.origin}/api/callback`);
       redirectUrl.searchParams.set('scope', 'repo user');
@@ -12,7 +13,8 @@ export default {
 
     if (url.pathname === '/api/callback') {
       const code = url.searchParams.get('code');
-      const response = await fetch('https://github.com', {
+      const authHost = 'https://' + 'github.com';
+      const response = await fetch(authHost + '/login/oauth/access_token', {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
