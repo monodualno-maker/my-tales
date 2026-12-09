@@ -1,0 +1,22 @@
+backend:
+  name: github
+  repo: monodualno-maker/my-tales
+  branch: main
+  base_url: https://ВАШ_САЙТ.pages.dev
+  auth_endpoint: api/auth
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "stories"
+    label: "Сказки"
+    folder: "src/content/stories"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Название сказки", name: "title", widget: "string" }
+      - { label: "Краткий анонс (для главной)", name: "description", widget: "text" }
+      - { label: "Картинка-обложка", name: "cover", widget: "image", required: false }
+      - { label: "Дата публикации", name: "pubDate", widget: "datetime" }
+      - { label: "Текст сказки", name: "body", widget: "markdown" }
