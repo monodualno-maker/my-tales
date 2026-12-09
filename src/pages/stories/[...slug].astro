@@ -1,0 +1,206 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories');
+  return stories.map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{entry.data.title}</title>
+  <script type="text/javascript" src="https://vk.com"></script>
+  <style>
+    :root {
+      --bg-color: #fdfbf7;
+      --text-color: #2d2a26;
+      --font-family: Georgia, serif;
+      --font-size: 20px;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-family);
+      font-size: var(--font-size);
+      line-height: 1.7;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-family: system-ui, sans-serif;
+      font-size: 15px;
+    }
+    .back-link { text-decoration: none; color: inherit; opacity: 0.8; font-weight: 600; }
+    .reader-controls {
+      background: rgba(128, 128, 128, 0.1);
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+    }
+    .control-group { display: flex; align-items: center; gap: 6px; }
+    .reader-controls button, .reader-controls select, .reader-controls input[type="color"] {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(128,128,128,0.3);
+      background: white;
+      color: #222;
+      cursor: pointer;
+    }
+    .bg-btn { width: 26px; height: 26px; border-radius: 50% !important; padding: 0 !important; }
+    .cover-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 25px;
+    }
+    h1 { font-size: 2em; line-height: 1.25; margin-bottom: 20px; }
+    .story-content p { margin-bottom: 1.2em; }
+    .comments-section {
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(128,128,128,0.2);
+      font-family: system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="/" class="back-link">← Ко всем сказкам</a>
+  </div>
+
+  <div class="reader-controls">
+    <div class="control-group">
+      <span>Фон:</span>
+      <button class="bg-btn" style="background:#ffffff;" data-bg="#ffffff" data-text="#1f1f1f" title="Белый"></button>
+      <button class="bg-btn" style="background:#f6eedc;" data-bg="#f6eedc" data-text="#3b3126" title="Кремовый"></button>
+      <button class="bg-btn" style="background:#1c1d21;" data-bg="#1c1d21" data-text="#d8d8dc" title="Ночной"></button>
+    </div>
+
+    <div class="control-group">
+      <span>Шрифт:</span>
+      <select id="font-select">
+        <option value="Georgia, serif">Книжный</option>
+        <option value="system-ui, -apple-system, sans-serif">Современный</option>
+        <option value="'Comic Sans MS', 'Chalkboard SE', cursive">Сказочный</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <span>Размер:</span>
+      <button id="font-dec">A-</button>
+      <button id="font-inc">A+</button>
+    </div>
+
+    <div class="control-group">
+      <span>Цвет текста:</span>
+      <input type="color" id="text-color-picker" value="#2d2a26" />
+    </div>
+  </div>
+
+  <article>
+    {entry.data.cover && (
+      <img src={entry.data.cover} alt={entry.data.title} class="cover-img" onerror="this.style.display='none'" />
+    )}
+    <h1>{entry.data.title}</h1>
+    <div class="story-content">
+      <Content />
+    </div>
+  </article>
+
+  <section class="comments-section">
+    <h3>Отзывы читателей</h3>
+    <div id="vk_comments"></div>
+    <script type="text/javascript">
+      // Вставьте свой apiId вместо 0000000
+      if (window.VK) {
+        VK.init({ apiId: 0000000, onlyWidgets: true });
+        VK.Widgets.Comments("vk_comments", { limit: 10, attach: "*" });
+      }
+    </script>
+  </section>
+
+  <script>
+    const root = document.documentElement;
+    let currentSize = parseInt(localStorage.getItem('reader-size')) || 20;
+
+    function applySavedSettings() {
+      const savedBg = localStorage.getItem('reader-bg');
+      const savedText = localStorage.getItem('reader-text');
+      const savedFont = localStorage.getItem('reader-font');
+      if (savedBg) root.style.setProperty('--bg-color', savedBg);
+      if (savedText) {
+        root.style.setProperty('--text-color', savedText);
+        document.getElementById('text-color-picker').value = savedText;
+      }
+      if (savedFont) {
+        root.style.setProperty('--font-family', savedFont);
+        document.getElementById('font-select').value = savedFont;
+      }
+      root.style.setProperty('--font-size', currentSize + 'px');
+    }
+
+    document.querySelectorAll('.bg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const bg = btn.dataset.bg;
+        const text = btn.dataset.text;
+        root.style.setProperty('--bg-color', bg);
+        root.style.setProperty('--text-color', text);
+        document.getElementById('text-color-picker').value = text;
+        localStorage.setItem('reader-bg', bg);
+        localStorage.setItem('reader-text', text);
+      });
+    });
+
+    document.getElementById('font-select').addEventListener('change', (e) => {
+      root.style.setProperty('--font-family', e.target.value);
+      localStorage.setItem('reader-font', e.target.value);
+    });
+
+    document.getElementById('font-inc').addEventListener('click', () => {
+      if (currentSize < 32) {
+        currentSize += 2;
+        root.style.setProperty('--font-size', currentSize + 'px');
+        localStorage.setItem('reader-size', currentSize);
+      }
+    });
+
+    document.getElementById('font-dec').addEventListener('click', () => {
+      if (currentSize > 14) {
+        currentSize -= 2;
+        root.style.setProperty('--font-size', currentSize + 'px');
+        localStorage.setItem('reader-size', currentSize);
+      }
+    });
+
+    document.getElementById('text-color-picker').addEventListener('input', (e) => {
+      root.style.setProperty('--text-color', e.target.value);
+      localStorage.setItem('reader-text', e.target.value);
+    });
+
+    applySavedSettings();
+  </script>
+</body>
+</html>
