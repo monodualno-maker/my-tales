@@ -1,9 +1,9 @@
 {
   "siteTitle": "✨ Сказки на ночь",
   "titleSize": 32,
-  "titleFont": "system-ui, -apple-system, sans-serif",
+  "titleFont": "Georgia, serif",
   "logoImage": "",
-  "siteSubtitle": "Уютные короткие истории перед сном для малышей и родителей",
+  "siteSubtitle": "Добрые сказки для детей",
   "subtitleSize": 16,
   "bgType": "color",
   "bgColor": "#f1dcb8",
