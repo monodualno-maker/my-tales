@@ -39,6 +39,13 @@
       "title": "🌙 Привет, друг!",
       "image": "",
       "bgColor": "#ffffff"
+    },
+    {
+      "bgColor": "#ffffff",
+      "textColor": "#2d2a26",
+      "fontFamily": "system-ui, -apple-system, sans-serif",
+      "title": "222",
+      "text": "2222"
     }
   ],
   "footerText": "© 2026 Сказки на ночь. Сделано с теплом для детей и родителей."
