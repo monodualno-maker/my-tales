@@ -125,7 +125,8 @@ const { Content } = await entry.render();
   </div>
 
   <script>
-    const root = document.documentElement;
+        const root = document.documentElement;
+    const storyBox = document.getElementById('story-box');
     let currentSize = parseInt(localStorage.getItem('reader-size')) || 20;
 
     function applySavedSettings() {
@@ -133,10 +134,11 @@ const { Content } = await entry.render();
       const savedCard = localStorage.getItem('reader-card');
       const savedText = localStorage.getItem('reader-text');
       const savedFont = localStorage.getItem('reader-font');
-      if (savedBg) root.style.setProperty('--bg-color', savedBg);
-      if (savedCard) root.style.setProperty('--card-bg', savedCard);
+      if (savedBg) document.body.style.backgroundColor = savedBg;
+      if (savedCard && storyBox) storyBox.style.backgroundColor = savedCard;
       if (savedText) {
-        root.style.setProperty('--text-color', savedText);
+        document.body.style.color = savedText;
+        if (storyBox) storyBox.style.color = savedText;
         document.getElementById('text-color-picker').value = savedText;
       }
       if (savedFont) {
@@ -151,9 +153,10 @@ const { Content } = await entry.render();
         const bg = btn.dataset.bg;
         const card = btn.dataset.card;
         const text = btn.dataset.text;
-        root.style.setProperty('--bg-color', bg);
-        root.style.setProperty('--card-bg', card);
-        root.style.setProperty('--text-color', text);
+        document.body.style.backgroundColor = bg;
+        if (storyBox) storyBox.style.backgroundColor = card;
+        document.body.style.color = text;
+        if (storyBox) storyBox.style.color = text;
         document.getElementById('text-color-picker').value = text;
         localStorage.setItem('reader-bg', bg);
         localStorage.setItem('reader-card', card);
@@ -161,29 +164,9 @@ const { Content } = await entry.render();
       });
     });
 
-    document.getElementById('font-select').addEventListener('change', (e) => {
-      root.style.setProperty('--reader-font', e.target.value);
-      localStorage.setItem('reader-font', e.target.value);
-    });
-
-    document.getElementById('font-inc').addEventListener('click', () => {
-      if (currentSize < 32) {
-        currentSize += 2;
-        root.style.setProperty('--reader-size', currentSize + 'px');
-        localStorage.setItem('reader-size', currentSize);
-      }
-    });
-
-    document.getElementById('font-dec').addEventListener('click', () => {
-      if (currentSize > 14) {
-        currentSize -= 2;
-        root.style.setProperty('--reader-size', currentSize + 'px');
-        localStorage.setItem('reader-size', currentSize);
-      }
-    });
-
     document.getElementById('text-color-picker').addEventListener('input', (e) => {
-      root.style.setProperty('--text-color', e.target.value);
+      document.body.style.color = e.target.value;
+      if (storyBox) storyBox.style.color = e.target.value;
       localStorage.setItem('reader-text', e.target.value);
     });
 
