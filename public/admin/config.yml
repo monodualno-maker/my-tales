@@ -2,7 +2,7 @@ backend:
   name: github
   repo: monodualno-maker/my-tales
   branch: main
-  base_url: https://my-tales.monodualno.workers.dev/admin
+  base_url: https://my-tales.monodualno.workers.dev
   auth_endpoint: api/auth
 
 media_folder: "public/images/uploads"
