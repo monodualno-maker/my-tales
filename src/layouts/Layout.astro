@@ -23,9 +23,16 @@ function getEmbedVideo(url: string) {
   return { type: 'embed', src: url };
 }
 
-const bgStyle = settings.bgType === 'image' && settings.bgImage
-  ? `background-image: url('${settings.bgImage}'); background-size: cover; background-attachment: fixed; background-position: center;`
-  : '';
+const siteBg = settings.bgColor || '#fdfbf7';
+const siteText = settings.textColor || '#2d2a26';
+const titleSize = (settings.titleSize || 26) + 'px';
+const titleFont = settings.titleFont || 'Georgia, serif';
+const subtitleSize = (settings.subtitleSize || 14) + 'px';
+
+let bodyStyle = `background-color: ${siteBg}; color: ${siteText}; --bg-color: ${siteBg}; --text-color: ${siteText};`;
+if (settings.bgType === 'image' && settings.bgImage) {
+  bodyStyle += ` background-image: url('${settings.bgImage}'); background-size: cover; background-attachment: fixed; background-position: center;`;
+}
 ---
 
 <!doctype html>
@@ -34,16 +41,8 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
-  <style is:inline define:vars={{
-    siteBg: settings.bgColor || '#fdfbf7',
-    siteText: settings.textColor || '#2d2a26',
-    titleSize: (settings.titleSize || 26) + 'px',
-    titleFont: settings.titleFont || 'Georgia, serif',
-    subtitleSize: (settings.subtitleSize || 14) + 'px'
-  }}>
+  <style is:inline>
     :root {
-      --bg-color: var(--siteBg);
-      --text-color: var(--siteText);
       --card-bg: #ffffff;
       --accent: #e89f54;
       --accent-hover: #d68b3e;
@@ -53,8 +52,6 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
       margin: 0;
       padding: 0;
       line-height: 1.5;
@@ -86,12 +83,12 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
       position: absolute;
       background: #e89f54;
       border-radius: 50%;
-      opacity: 0.35;
+      opacity: 0.45;
       animation: twinkle 3.5s infinite ease-in-out;
     }
     @keyframes twinkle {
-      0%, 100% { transform: scale(0.8); opacity: 0.2; }
-      50% { transform: scale(1.4); opacity: 0.75; }
+      0%, 100% { transform: scale(0.8); opacity: 0.25; }
+      50% { transform: scale(1.5); opacity: 0.85; }
     }
     .firefly-dot {
       position: absolute;
@@ -104,23 +101,26 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
     }
     @keyframes floatUp {
       0% { transform: translateY(105vh) translateX(0); opacity: 0; }
-      20% { opacity: 0.8; }
-      80% { opacity: 0.8; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.85; }
       100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
     }
     .site-header {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      padding: 16px 24px;
+      max-width: 1060px;
+      width: calc(100% - 40px);
+      margin: 20px auto 0 auto;
       position: sticky;
-      top: 0;
+      top: 15px;
       z-index: 100;
       color: #2d2a26;
     }
     .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -134,21 +134,18 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
       color: inherit;
     }
     .brand-logo {
-      max-height: 52px;
+      max-height: 56px;
       width: auto;
       border-radius: 10px;
       object-fit: contain;
     }
     .brand-title {
       margin: 0;
-      font-size: var(--titleSize);
-      font-family: var(--titleFont);
       font-weight: 700;
       line-height: 1.2;
     }
     .brand-subtitle {
-      margin: 3px 0 0 0;
-      font-size: var(--subtitleSize);
+      margin: 4px 0 0 0;
       color: var(--muted);
     }
     .burger-btn {
@@ -167,6 +164,7 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
     }
     .burger-btn:hover { background: rgba(0,0,0,0.05); }
     .burger-label { font-size: 0.95rem; font-weight: 600; }
+
     .menu-overlay {
       position: fixed;
       inset: 0;
@@ -215,7 +213,7 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
     .container {
       max-width: 1100px;
       width: 100%;
-      margin: 30px auto;
+      margin: 26px auto;
       padding: 0 20px;
       display: grid;
       grid-template-columns: 1fr 320px;
@@ -251,29 +249,27 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
       transition: 0.2s;
     }
     .sidebar-btn:hover { background: var(--accent-hover); }
-        /* HEADER (в виде карточки-островка) */
-    .site-header {
+    .site-footer {
       background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 16px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      padding: 16px 24px;
+      padding: 20px 24px;
       max-width: 1060px;
       width: calc(100% - 40px);
-      margin: 20px auto 0 auto;
-      position: sticky;
-      top: 15px;
-      z-index: 100;
-      color: #2d2a26;
+      margin: 20px auto 24px auto;
+      text-align: center;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
     }
-
     @media (max-width: 840px) {
       .container { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body style={bgStyle}>
+<body style={bodyStyle}>
   {settings.bgType === 'animation' && (
     <div class={`bg-anim-layer ${settings.bgAnimation === 'gradient' ? 'anim-gradient' : ''}`} id="anim-layer"></div>
   )}
@@ -285,8 +281,10 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
           <img src={settings.logoImage} alt={settings.siteTitle} class="brand-logo" />
         )}
         <div>
-          <div class="brand-title">{settings.siteTitle}</div>
-          {settings.siteSubtitle && <p class="brand-subtitle">{settings.siteSubtitle}</p>}
+          <div class="brand-title" style={`font-size: ${titleSize}; font-family: ${titleFont};`}>{settings.siteTitle}</div>
+          {settings.siteSubtitle && (
+            <p class="brand-subtitle" style={`font-size: ${subtitleSize};`}>{settings.siteSubtitle}</p>
+          )}
         </div>
       </a>
       <button class="burger-btn" id="open-menu" aria-label="Открыть меню">
@@ -390,3 +388,4 @@ const bgStyle = settings.bgType === 'image' && settings.bgImage
   </script>
 </body>
 </html>
+
