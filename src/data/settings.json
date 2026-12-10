@@ -5,11 +5,11 @@
   "logoImage": "",
   "siteSubtitle": "Уютные короткие истории перед сном для малышей и родителей",
   "subtitleSize": 25,
-  "bgType": "color",
+  "bgType": "animation",
   "bgColor": "#d8cec3",
   "textColor": "#2d2a26",
   "bgImage": "",
-  "bgAnimation": "stars",
+  "bgAnimation": "gradient",
   "menuItems": [
     {
       "label": "Главная",
