@@ -22,7 +22,7 @@ const storiesData = allStories.map(story => {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Уютные мини-сказки для детей</title>
-  <style>
+  <style is:inline>
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: #fdfbf7;
@@ -72,7 +72,7 @@ const storiesData = allStories.map(story => {
       width: 200px;
       min-height: 180px;
       flex-shrink: 0;
-      background: #f5ede0;
+      background: #f3ead8;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -84,6 +84,17 @@ const storiesData = allStories.map(story => {
       object-fit: cover;
       display: block;
     }
+    .card-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #8c7a5b;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .card-placeholder span { font-size: 2.5rem; }
     .card-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
     .card-title { margin: 0 0 8px 0; font-size: 1.35rem; color: #2b2620; }
     .card-desc { margin: 0 0 12px 0; color: #5c564e; font-size: 0.98rem; }
@@ -106,24 +117,17 @@ const storiesData = allStories.map(story => {
     const container = document.getElementById('stories-container');
     const shuffleBtn = document.getElementById('shuffle-btn');
 
-    const fallbackSvg = `data:image/svg+xml;utf8,${encodeURIComponent(`
-      <svg xmlns="http://w3.org" width="400" height="360" viewBox="0 0 400 360">
-        <rect width="400" height="360" fill="#f3ead8"/>
-        <circle cx="200" cy="155" r="42" fill="#e89f54" opacity="0.25"/>
-        <text x="200" y="168" font-size="44" text-anchor="middle">🌙</text>
-        <text x="200" y="220" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#8c7a5b" text-anchor="middle">Сказка</text>
-      </svg>
-    `)}`;
-
     function renderRandomStories() {
       const shuffled = [...storiesData].sort(() => Math.random() - 0.5);
       container.innerHTML = shuffled.map(story => {
-        const imgSrc = story.cover && !story.cover.includes('default-cover.jpg') ? story.cover : fallbackSvg;
+        const hasCover = story.cover && !story.cover.includes('default-cover.jpg');
+        const mediaHtml = hasCover
+          ? `<img src="${story.cover}" alt="${story.title}" onerror="this.parentElement.innerHTML='<div class=\\'card-placeholder\\'><span>🌙</span>Сказка</div>'" />`
+          : `<div class="card-placeholder"><span>🌙</span>Сказка</div>`;
+
         return `
           <a href="/stories/${story.slug}" class="card">
-            <div class="card-media">
-              <img src="${imgSrc}" alt="${story.title}" loading="eager" onerror="this.onerror=null;this.src='${fallbackSvg}'" />
-            </div>
+            <div class="card-media">${mediaHtml}</div>
             <div class="card-body">
               <div>
                 <h2 class="card-title">${story.title}</h2>
