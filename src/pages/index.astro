@@ -130,11 +130,16 @@ const storiesData = allStories.map(story => {
       border-radius: 16px;
       text-align: center;
     }
-    @media (max-width: 600px) {
+            @media (max-width: 600px) {
       .card { flex-direction: column; height: auto; }
-      .card-media { width: 100%; height: 190px; }
-      .card-title { white-space: normal; }
+      .card-media { width: 100%; height: 125px; }
+      .card-placeholder span { font-size: 1.9rem; }
+      .card-body { padding: 14px 16px; }
+      .card-title { white-space: normal; font-size: 1.15rem; margin-bottom: 6px; }
+      .feed-header h2 { font-size: 1.25rem; }
+      .control-btn, .duration-select { padding: 8px 12px; font-size: 0.85rem; }
     }
+
   </style>
 
   <div class="feed-header">
