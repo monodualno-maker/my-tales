@@ -125,8 +125,10 @@ const { Content } = await entry.render();
   </div>
 
   <script>
-        const root = document.documentElement;
     const storyBox = document.getElementById('story-box');
+    const article = document.querySelector('.story-article');
+    const fontSelect = document.getElementById('font-select');
+    const colorPicker = document.getElementById('text-color-picker');
     let currentSize = parseInt(localStorage.getItem('reader-size')) || 20;
 
     function applySavedSettings() {
@@ -134,18 +136,21 @@ const { Content } = await entry.render();
       const savedCard = localStorage.getItem('reader-card');
       const savedText = localStorage.getItem('reader-text');
       const savedFont = localStorage.getItem('reader-font');
+
       if (savedBg) document.body.style.backgroundColor = savedBg;
       if (savedCard && storyBox) storyBox.style.backgroundColor = savedCard;
       if (savedText) {
         document.body.style.color = savedText;
         if (storyBox) storyBox.style.color = savedText;
-        document.getElementById('text-color-picker').value = savedText;
+        if (colorPicker) colorPicker.value = savedText;
       }
-      if (savedFont) {
-        root.style.setProperty('--reader-font', savedFont);
-        document.getElementById('font-select').value = savedFont;
+      if (savedFont && article) {
+        article.style.fontFamily = savedFont;
+        if (fontSelect) fontSelect.value = savedFont;
       }
-      root.style.setProperty('--reader-size', currentSize + 'px');
+      if (article) {
+        article.style.fontSize = currentSize + 'px';
+      }
     }
 
     document.querySelectorAll('.bg-btn').forEach(btn => {
@@ -157,19 +162,52 @@ const { Content } = await entry.render();
         if (storyBox) storyBox.style.backgroundColor = card;
         document.body.style.color = text;
         if (storyBox) storyBox.style.color = text;
-        document.getElementById('text-color-picker').value = text;
+        if (colorPicker) colorPicker.value = text;
         localStorage.setItem('reader-bg', bg);
         localStorage.setItem('reader-card', card);
         localStorage.setItem('reader-text', text);
       });
     });
 
-    document.getElementById('text-color-picker').addEventListener('input', (e) => {
-      document.body.style.color = e.target.value;
-      if (storyBox) storyBox.style.color = e.target.value;
-      localStorage.setItem('reader-text', e.target.value);
-    });
+    if (fontSelect) {
+      fontSelect.addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (article) article.style.fontFamily = val;
+        localStorage.setItem('reader-font', val);
+      });
+    }
+
+    const incBtn = document.getElementById('font-inc');
+    if (incBtn) {
+      incBtn.addEventListener('click', () => {
+        if (currentSize < 34) {
+          currentSize += 2;
+          if (article) article.style.fontSize = currentSize + 'px';
+          localStorage.setItem('reader-size', currentSize);
+        }
+      });
+    }
+
+    const decBtn = document.getElementById('font-dec');
+    if (decBtn) {
+      decBtn.addEventListener('click', () => {
+        if (currentSize > 14) {
+          currentSize -= 2;
+          if (article) article.style.fontSize = currentSize + 'px';
+          localStorage.setItem('reader-size', currentSize);
+        }
+      });
+    }
+
+    if (colorPicker) {
+      colorPicker.addEventListener('input', (e) => {
+        document.body.style.color = e.target.value;
+        if (storyBox) storyBox.style.color = e.target.value;
+        localStorage.setItem('reader-text', e.target.value);
+      });
+    }
 
     applySavedSettings();
   </script>
+
 </Layout>
