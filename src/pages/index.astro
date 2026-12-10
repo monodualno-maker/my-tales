@@ -24,21 +24,40 @@ const storiesData = allStories.map(story => {
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
-      gap: 15px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    .feed-header h2 { margin: 0; font-size: 1.4rem; color: #3d352e; }
-    .shuffle-btn {
+    .feed-header h2 { margin: 0; font-size: 1.4rem; }
+    .feed-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .control-btn, .duration-select {
       background: #e89f54;
       color: white;
       border: none;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 20px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
       font-weight: 600;
       transition: background 0.2s;
     }
-    .shuffle-btn:hover { background: #d68b3e; }
+    .control-btn:hover { background: #d68b3e; }
+    .control-btn.secondary {
+      background: #ffffff;
+      color: #2d2a26;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .control-btn.secondary:hover { background: #f5efe6; }
+    .duration-select {
+      background: #ffffff;
+      color: #2d2a26;
+      border: 1px solid rgba(0,0,0,0.12);
+      padding-right: 12px;
+    }
     .stories-list { display: flex; flex-direction: column; gap: 20px; }
     .card {
       display: flex;
@@ -47,7 +66,7 @@ const storiesData = allStories.map(story => {
       overflow: hidden;
       box-shadow: 0 4px 15px rgba(0,0,0,0.04);
       text-decoration: none;
-      color: inherit;
+      color: #2d2a26;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover {
@@ -80,6 +99,13 @@ const storiesData = allStories.map(story => {
     .card-title { margin: 0 0 8px 0; font-size: 1.3rem; color: #2b2620; }
     .card-desc { margin: 0 0 12px 0; color: #5c564e; font-size: 0.95rem; }
     .card-meta { font-size: 0.85rem; color: #8c8275; font-weight: 500; }
+    .empty-msg {
+      background: #ffffff;
+      color: #5c564e;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+    }
     @media (max-width: 600px) {
       .card { flex-direction: column; }
       .card-media { width: 100%; height: 190px; }
@@ -87,19 +113,60 @@ const storiesData = allStories.map(story => {
   </style>
 
   <div class="feed-header">
-    <h2>Случайные истории</h2>
-    <button class="shuffle-btn" id="shuffle-btn">🎲 Перемешать</button>
+    <h2 id="feed-title">Случайные истории</h2>
+    <div class="feed-controls">
+      <button class="control-btn" id="shuffle-btn">🎲 Перемешать</button>
+      <button class="control-btn secondary" id="sort-time-btn">⏱ По времени</button>
+      <select class="duration-select" id="duration-filter" aria-label="Длительность сказки">
+        <option value="all">Длительность: все</option>
+        <option value="short">До 2 мин. (короткие)</option>
+        <option value="medium">3–5 мин. (средние)</option>
+        <option value="long">От 5 мин. (длинные)</option>
+      </select>
+    </div>
   </div>
 
   <div class="stories-list" id="stories-container"></div>
 
   <script define:vars={{ storiesData }}>
     const container = document.getElementById('stories-container');
+    const feedTitle = document.getElementById('feed-title');
     const shuffleBtn = document.getElementById('shuffle-btn');
+    const sortTimeBtn = document.getElementById('sort-time-btn');
+    const durationFilter = document.getElementById('duration-filter');
 
-    function renderRandomStories() {
-      const shuffled = [...storiesData].sort(() => Math.random() - 0.5);
-      container.innerHTML = shuffled.map(story => {
+    let currentMode = 'random';
+
+    function renderStories() {
+      const filterVal = durationFilter.value;
+
+      let filtered = storiesData.filter(story => {
+        if (filterVal === 'short') return story.readingTime <= 2;
+        if (filterVal === 'medium') return story.readingTime >= 3 && story.readingTime <= 5;
+        if (filterVal === 'long') return story.readingTime > 5;
+        return true;
+      });
+
+      if (currentMode === 'random') {
+        filtered = [...filtered].sort(() => Math.random() - 0.5);
+        feedTitle.textContent = 'Случайные истории';
+        sortTimeBtn.textContent = '⏱ По времени';
+      } else if (currentMode === 'time-asc') {
+        filtered = [...filtered].sort((a, b) => a.readingTime - b.readingTime);
+        feedTitle.textContent = 'Сначала короткие';
+        sortTimeBtn.textContent = '⏱ По времени ↑';
+      } else if (currentMode === 'time-desc') {
+        filtered = [...filtered].sort((a, b) => b.readingTime - a.readingTime);
+        feedTitle.textContent = 'Сначала длинные';
+        sortTimeBtn.textContent = '⏱ По времени ↓';
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-msg">Сказок такой длительности пока нет. Попробуйте выбрать другой фильтр!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(story => {
         const hasCover = story.cover && !story.cover.includes('default-cover.jpg');
         const mediaHtml = hasCover
           ? `<img src="${story.cover}" alt="${story.title}" onerror="this.parentElement.innerHTML='<div class=\\'card-placeholder\\'><span>🌙</span>Сказка</div>'" />`
@@ -120,7 +187,18 @@ const storiesData = allStories.map(story => {
       }).join('');
     }
 
-    renderRandomStories();
-    shuffleBtn.addEventListener('click', renderRandomStories);
+    shuffleBtn.addEventListener('click', () => {
+      currentMode = 'random';
+      renderStories();
+    });
+
+    sortTimeBtn.addEventListener('click', () => {
+      currentMode = currentMode === 'time-asc' ? 'time-desc' : 'time-asc';
+      renderStories();
+    });
+
+    durationFilter.addEventListener('change', renderStories);
+
+    renderStories();
   </script>
 </Layout>
