@@ -1,0 +1,249 @@
+---
+import settings from '../data/settings.json';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <style is:inline>
+    :root {
+      --bg-color: #fdfbf7;
+      --text-color: #2d2a26;
+      --card-bg: #ffffff;
+      --accent: #e89f54;
+      --accent-hover: #d68b3e;
+      --muted: #7a7267;
+      --border: rgba(0, 0, 0, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    .brand {
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .brand-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .burger-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: inherit;
+      font-size: 1.4rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .burger-btn:hover { background: rgba(128,128,128,0.08); }
+    .burger-label { font-size: 0.95rem; font-weight: 600; }
+
+    /* ВЫЕЗЖАЮЩЕЕ МЕНЮ (DRAWER) */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+      z-index: 200;
+    }
+    .menu-overlay.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 280px;
+      height: 100%;
+      background: #ffffff;
+      color: #2d2a26;
+      padding: 24px;
+      box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+      transition: right 0.25s ease;
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .drawer.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding-bottom: 12px;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #555;
+      padding: 0;
+    }
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2d2a26;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { background: #fdf6ec; color: var(--accent-hover); }
+
+    /* ОСНОВНАЯ СЕТКА (КОНТЕНТ + САЙДБАР) */
+    .container {
+      max-width: 1080px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 30px;
+      flex: 1;
+      align-items: start;
+    }
+    .main-column { min-width: 0; }
+
+    /* САЙДБАР */
+    .sidebar {
+      background: var(--card-bg);
+      color: #2d2a26;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 90px;
+    }
+    .sidebar h3 { margin: 0 0 10px 0; font-size: 1.2rem; }
+    .sidebar p { margin: 0; font-size: 0.95rem; color: #5c564e; line-height: 1.6; }
+
+    /* FOOTER */
+    .site-footer {
+      background: var(--card-bg);
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .container { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <div class="brand-title">{settings.siteTitle}</div>
+        {settings.siteSubtitle && <p class="brand-subtitle">{settings.siteSubtitle}</p>}
+      </a>
+      <button class="burger-btn" id="open-menu" aria-label="Открыть меню">
+        <span>☰</span>
+        <span class="burger-label">Меню</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>Навигация</strong>
+      <button class="close-btn" id="close-menu" aria-label="Закрыть меню">✕</button>
+    </div>
+    <nav class="nav-links">
+      {settings.menuItems.map(item => (
+        <a href={item.url}>{item.label}</a>
+      ))}
+    </nav>
+  </aside>
+
+  <div class="container">
+    <main class="main-column">
+      <slot />
+    </main>
+
+    <aside class="sidebar">
+      <h3>{settings.sidebarTitle}</h3>
+      <p>{settings.sidebarText}</p>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    {settings.footerText}
+  </footer>
+
+  <script>
+    const openBtn = document.getElementById('open-menu');
+    const closeBtn = document.getElementById('close-menu');
+    const drawer = document.getElementById('drawer');
+    const overlay = document.getElementById('menu-overlay');
+
+    function toggleMenu(show) {
+      drawer.classList.toggle('open', show);
+      overlay.classList.toggle('open', show);
+    }
+
+    openBtn.addEventListener('click', () => toggleMenu(true));
+    closeBtn.addEventListener('click', () => toggleMenu(false));
+    overlay.addEventListener('click', () => toggleMenu(false));
+  </script>
+</body>
+</html>
