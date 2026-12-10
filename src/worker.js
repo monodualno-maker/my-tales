@@ -2,7 +2,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/api/auth') {
+    if (url.pathname.endsWith('/api/auth')) {
       const authHost = 'https://' + 'github.com';
       const redirectUrl = new URL(authHost + '/login/oauth/authorize');
       redirectUrl.searchParams.set('client_id', env.GITHUB_CLIENT_ID);
@@ -11,7 +11,7 @@ export default {
       return Response.redirect(redirectUrl.toString(), 302);
     }
 
-    if (url.pathname === '/api/callback') {
+    if (url.pathname.endsWith('/api/callback')) {
       const code = url.searchParams.get('code');
       const authHost = 'https://' + 'github.com';
       const response = await fetch(authHost + '/login/oauth/access_token', {
