@@ -20,3 +20,22 @@ collections:
       - { label: "Картинка-обложка", name: "cover", widget: "image", required: false }
       - { label: "Дата публикации", name: "pubDate", widget: "datetime" }
       - { label: "Текст сказки", name: "body", widget: "markdown" }
+
+  - name: "settings"
+    label: "Настройки сайта"
+    files:
+      - name: "general"
+        label: "Шапка, меню, сайдбар и футер"
+        file: "src/data/settings.json"
+        fields:
+          - { label: "Заголовок в шапке (Header)", name: "siteTitle", widget: "string" }
+          - { label: "Подзаголовок в шапке", name: "siteSubtitle", widget: "string", required: false }
+          - label: "Пункты сэндвич-меню"
+            name: "menuItems"
+            widget: "list"
+            fields:
+              - { label: "Название пункта", name: "label", widget: "string" }
+              - { label: "Ссылка (пока можно #)", name: "url", widget: "string", default: "#" }
+          - { label: "Заголовок сайдбара", name: "sidebarTitle", widget: "string" }
+          - { label: "Текст в сайдбаре", name: "sidebarText", widget: "text" }
+          - { label: "Текст в подвале (Footer)", name: "footerText", widget: "string" }
