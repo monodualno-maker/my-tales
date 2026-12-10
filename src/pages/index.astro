@@ -10,7 +10,7 @@ const storiesData = allStories.map(story => {
     slug: story.slug,
     title: story.data.title,
     description: story.data.description,
-    cover: story.data.cover,
+    cover: story.data.cover || '',
     readingTime
   };
 });
@@ -50,7 +50,7 @@ const storiesData = allStories.map(story => {
       font-size: 1rem;
       cursor: pointer;
       font-weight: 600;
-      transition: 0.2s;
+      transition: background 0.2s;
     }
     button:hover { background: #d68b3e; }
     .stories-list { display: flex; flex-direction: column; gap: 20px; }
@@ -62,23 +62,35 @@ const storiesData = allStories.map(story => {
       box-shadow: 0 4px 15px rgba(0,0,0,0.04);
       text-decoration: none;
       color: inherit;
-      transition: transform 0.2s;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover { transform: translateY(-2px); }
-    .card img {
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+    }
+    .card-media {
       width: 200px;
-      height: 180px;
-      object-fit: cover;
+      min-height: 180px;
       flex-shrink: 0;
-      background: #f0ece1;
+      background: #f5ede0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-    .card-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
     .card-title { margin: 0 0 8px 0; font-size: 1.35rem; color: #2b2620; }
     .card-desc { margin: 0 0 12px 0; color: #5c564e; font-size: 0.98rem; }
     .card-meta { font-size: 0.85rem; color: #8c8275; font-weight: 500; }
     @media (max-width: 600px) {
       .card { flex-direction: column; }
-      .card img { width: 100%; height: 200px; }
+      .card-media { width: 100%; height: 200px; }
     }
   </style>
 </head>
@@ -94,20 +106,34 @@ const storiesData = allStories.map(story => {
     const container = document.getElementById('stories-container');
     const shuffleBtn = document.getElementById('shuffle-btn');
 
+    const fallbackSvg = `data:image/svg+xml;utf8,${encodeURIComponent(`
+      <svg xmlns="http://w3.org" width="400" height="360" viewBox="0 0 400 360">
+        <rect width="400" height="360" fill="#f3ead8"/>
+        <circle cx="200" cy="155" r="42" fill="#e89f54" opacity="0.25"/>
+        <text x="200" y="168" font-size="44" text-anchor="middle">🌙</text>
+        <text x="200" y="220" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#8c7a5b" text-anchor="middle">Сказка</text>
+      </svg>
+    `)}`;
+
     function renderRandomStories() {
       const shuffled = [...storiesData].sort(() => Math.random() - 0.5);
-      container.innerHTML = shuffled.map(story => `
-        <a href="/stories/${story.slug}" class="card">
-          <img src="${story.cover}" alt="${story.title}" onerror="this.src='https://placehold.co'" />
-          <div class="card-body">
-            <div>
-              <h2 class="card-title">${story.title}</h2>
-              <p class="card-desc">${story.description}</p>
+      container.innerHTML = shuffled.map(story => {
+        const imgSrc = story.cover && !story.cover.includes('default-cover.jpg') ? story.cover : fallbackSvg;
+        return `
+          <a href="/stories/${story.slug}" class="card">
+            <div class="card-media">
+              <img src="${imgSrc}" alt="${story.title}" loading="eager" onerror="this.onerror=null;this.src='${fallbackSvg}'" />
             </div>
-            <div class="card-meta">⏱ Примерное время чтения: ~${story.readingTime} мин.</div>
-          </div>
-        </a>
-      `).join('');
+            <div class="card-body">
+              <div>
+                <h2 class="card-title">${story.title}</h2>
+                <p class="card-desc">${story.description}</p>
+              </div>
+              <div class="card-meta">⏱ Примерное время чтения: ~${story.readingTime} мин.</div>
+            </div>
+          </a>
+        `;
+      }).join('');
     }
 
     renderRandomStories();
