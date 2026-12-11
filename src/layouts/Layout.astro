@@ -433,54 +433,22 @@ if (settings.bgType === 'image' && settings.bgImage) {
     {settings.footerText}
   </footer>
 
-  <script define:vars={{ bgType: settings.bgType, bgAnimation: settings.bgAnimation }}>
+    <script define:vars={{ bgType: settings.bgType, bgAnimation: settings.bgAnimation }}>
     const openBtn = document.getElementById('open-menu');
     const closeBtn = document.getElementById('close-menu');
     const drawer = document.getElementById('drawer');
     const overlay = document.getElementById('menu-overlay');
 
     function toggleMenu(show) {
-      drawer.classList.toggle('open', show);
-      overlay.classList.toggle('open', show);
+      if (drawer) drawer.classList.toggle('open', show);
+      if (overlay) overlay.classList.toggle('open', show);
     }
 
-    openBtn.addEventListener('click', () => toggleMenu(true));
-    closeBtn.addEventListener('click', () => toggleMenu(false));
-    overlay.addEventListener('click', () => toggleMenu(false));
+    if (openBtn) openBtn.addEventListener('click', () => toggleMenu(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleMenu(false));
+    if (overlay) overlay.addEventListener('click', () => toggleMenu(false));
 
-    // Темы оформления
-        const themes = {
-      light: { bg: '#fdfbf7', card: '#ffffff', surface: 'rgba(255, 255, 255, 0.95)', text: '#2d2a26' },
-      sepia: { bg: '#efe4ce', card: '#f8f1e3', surface: 'rgba(248, 241, 227, 0.95)', text: '#3b3126' },
-      dark:  { bg: '#14161c', card: '#1e212b', surface: 'rgba(30, 33, 43, 0.95)', text: '#e6e8ef' },
-      forest:{ bg: '#14241e', card: '#1d332b', surface: 'rgba(29, 51, 43, 0.95)', text: '#e3efe9' }
-    };
-
-    function applySiteTheme(themeKey) {
-      const t = themes[themeKey];
-      if (!t) return;
-      document.body.style.setProperty('--bg-color', t.bg);
-      document.body.style.setProperty('--card-bg', t.card);
-      document.body.style.setProperty('--surface-bg', t.surface);
-      document.body.style.setProperty('--text-color', t.text);
-      document.body.style.backgroundColor = t.bg;
-      document.body.style.color = t.text;
-
-      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.theme === themeKey);
-      });
-      localStorage.setItem('site-theme', themeKey);
-    }
-
-    document.querySelectorAll('.theme-choice-btn').forEach(btn => {
-      btn.addEventListener('click', () => applySiteTheme(btn.dataset.theme));
-    });
-
-    const savedSiteTheme = localStorage.getItem('site-theme');
-    if (savedSiteTheme && themes[savedSiteTheme]) {
-      applySiteTheme(savedSiteTheme);
-    }
-        const themes = {
+    const themes = {
       light: { bg: '#fdfbf7', card: '#ffffff', surface: 'rgba(255, 255, 255, 0.95)', text: '#2d2a26' },
       sepia: { bg: '#efe4ce', card: '#f8f1e3', surface: 'rgba(248, 241, 227, 0.95)', text: '#3b3126' },
       dark:  { bg: '#14161c', card: '#1e212b', surface: 'rgba(30, 33, 43, 0.95)', text: '#e6e8ef' },
@@ -528,24 +496,26 @@ if (settings.bgType === 'image' && settings.bgImage) {
 
     if (bgType === 'animation' && (bgAnimation === 'stars' || bgAnimation === 'fireflies')) {
       const layer = document.getElementById('anim-layer');
-      const count = 28;
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement('div');
-        dot.className = bgAnimation === 'stars' ? 'star-dot' : 'firefly-dot';
-        dot.style.left = Math.random() * 100 + 'vw';
-        if (bgAnimation === 'stars') {
-          dot.style.top = Math.random() * 100 + 'vh';
-          const size = (Math.random() * 4 + 2) + 'px';
-          dot.style.width = size;
-          dot.style.height = size;
-          dot.style.animationDelay = (Math.random() * 3) + 's';
-        } else {
-          dot.style.animationDuration = (Math.random() * 8 + 8) + 's';
-          dot.style.animationDelay = (Math.random() * 10) + 's';
+      if (layer) {
+        for (let i = 0; i < 28; i++) {
+          const dot = document.createElement('div');
+          dot.className = bgAnimation === 'stars' ? 'star-dot' : 'firefly-dot';
+          dot.style.left = Math.random() * 100 + 'vw';
+          if (bgAnimation === 'stars') {
+            dot.style.top = Math.random() * 100 + 'vh';
+            const size = (Math.random() * 4 + 2) + 'px';
+            dot.style.width = size;
+            dot.style.height = size;
+            dot.style.animationDelay = (Math.random() * 3) + 's';
+          } else {
+            dot.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            dot.style.animationDelay = (Math.random() * 10) + 's';
+          }
+          layer.appendChild(dot);
         }
-        layer.appendChild(dot);
       }
     }
   </script>
 </body>
 </html>
+
