@@ -352,16 +352,16 @@ if (th.bgType === 'image' && th.bgImage) {
     <div class={`bg-anim-layer ${settings.bgAnimation === 'gradient' ? 'anim-gradient' : ''}`} id="anim-layer"></div>
   )}
 
-  <header class="site-header">
+    <header class="site-header">
     <div class="header-inner">
       <a href="/" class="brand">
-        {settings.logoImage && (
-          <img src={settings.logoImage} alt={settings.siteTitle} class="brand-logo" />
+        {h.logoImage && (
+          <img src={h.logoImage} alt={h.siteTitle} class="brand-logo" />
         )}
         <div>
-          <div class="brand-title" style={`font-size: ${titleSize}; font-family: ${titleFont};`}>{settings.siteTitle}</div>
-          {settings.siteSubtitle && (
-            <p class="brand-subtitle" style={`font-size: ${subtitleSize};`}>{settings.siteSubtitle}</p>
+          <div class="brand-title" style={`font-size: ${titleSize}; font-family: ${titleFont};`}>{h.siteTitle}</div>
+          {h.siteSubtitle && (
+            <p class="brand-subtitle" style={`font-size: ${subtitleSize};`}>{h.siteSubtitle}</p>
           )}
         </div>
       </a>
@@ -371,6 +371,7 @@ if (th.bgType === 'image' && th.bgImage) {
       </button>
     </div>
   </header>
+
 
   <div class="menu-overlay" id="menu-overlay"></div>
   <aside class="drawer" id="drawer">
