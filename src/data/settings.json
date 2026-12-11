@@ -55,6 +55,13 @@
       "title": "🌙 Привет, друг!",
       "image": "",
       "bgColor": "#d74f4f"
+    },
+    {
+      "bgColor": "#ffffff",
+      "textColor": "#2d2a26",
+      "fontFamily": "Georgia, serif",
+      "title": "Писька пиписька",
+      "text": "Здесь собраны добрые авторские сказки, которые приятно почитать перед сном. ЭЭЭ ты кто такой?"
     }
   ],
   "footerGroup": {
