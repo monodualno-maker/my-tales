@@ -23,16 +23,21 @@ function getEmbedVideo(url: string) {
   return { type: 'embed', src: url };
 }
 
-const siteBg = settings.bgColor || '#fdfbf7';
-const siteText = settings.textColor || '#2d2a26';
-const titleSize = (settings.titleSize || 26) + 'px';
-const titleFont = settings.titleFont || 'Georgia, serif';
-const subtitleSize = (settings.subtitleSize || 14) + 'px';
+const h = settings.headerGroup || {};
+const th = settings.themeGroup || {};
+const ft = settings.footerGroup || {};
+
+const siteBg = th.bgColor || '#fdfbf7';
+const siteText = th.textColor || '#2d2a26';
+const titleSize = (h.titleSize || 26) + 'px';
+const titleFont = h.titleFont || 'Georgia, serif';
+const subtitleSize = (h.subtitleSize || 14) + 'px';
 
 let bodyStyle = `--bg-color: ${siteBg}; --text-color: ${siteText}; --card-bg: #ffffff; --surface-bg: rgba(255, 255, 255, 0.95);`;
-if (settings.bgType === 'image' && settings.bgImage) {
-  bodyStyle += ` background-image: url('${settings.bgImage}'); background-size: cover; background-attachment: fixed; background-position: center;`;
+if (th.bgType === 'image' && th.bgImage) {
+  bodyStyle += ` background-image: url('${th.bgImage}'); background-size: cover; background-attachment: fixed; background-position: center;`;
 }
+
 ---
 
 <!doctype html>
