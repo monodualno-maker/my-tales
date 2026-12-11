@@ -80,12 +80,14 @@ const { Content } = await entry.render();
     </div>
 
     <div class="reader-controls">
-      <div class="control-group">
-        <span>Фон:</span>
-        <button class="bg-btn" style="background:#ffffff;" data-bg="#fdfbf7" data-card="#ffffff" data-text="#1f1f1f" title="Светлый"></button>
-        <button class="bg-btn" style="background:#f6eedc;" data-bg="#efe4ce" data-card="#f6eedc" data-text="#3b3126" title="Кремовый"></button>
-        <button class="bg-btn" style="background:#1c1d21;" data-bg="#141518" data-card="#1c1d21" data-text="#d8d8dc" title="Ночной"></button>
+        <div class="control-group">
+        <span>Тема:</span>
+        <button class="bg-btn" style="background:#fdfbf7;" data-theme="light" title="Уютная"></button>
+        <button class="bg-btn" style="background:#efe4ce;" data-theme="sepia" title="Книжная"></button>
+        <button class="bg-btn" style="background:#14161c;" data-theme="dark" title="Ночная"></button>
+        <button class="bg-btn" style="background:#14241e;" data-theme="forest" title="Лесная"></button>
       </div>
+
 
       <div class="control-group">
         <span>Шрифт:</span>
@@ -124,24 +126,19 @@ const { Content } = await entry.render();
     </section>
   </div>
 
-  <script>
+    <script>
     const storyBox = document.getElementById('story-box');
     const article = document.querySelector('.story-article');
     const fontSelect = document.getElementById('font-select');
     const colorPicker = document.getElementById('text-color-picker');
     let currentSize = parseInt(localStorage.getItem('reader-size')) || 20;
 
-    function applySavedSettings() {
-      const savedBg = localStorage.getItem('reader-bg');
-      const savedCard = localStorage.getItem('reader-card');
-      const savedText = localStorage.getItem('reader-text');
+    function applyReaderTextSettings() {
+      const savedText = localStorage.getItem('reader-custom-text');
       const savedFont = localStorage.getItem('reader-font');
 
-      if (savedBg) document.body.style.backgroundColor = savedBg;
-      if (savedCard && storyBox) storyBox.style.backgroundColor = savedCard;
-      if (savedText) {
-        document.body.style.color = savedText;
-        if (storyBox) storyBox.style.color = savedText;
+      if (savedText && article) {
+        article.style.color = savedText;
         if (colorPicker) colorPicker.value = savedText;
       }
       if (savedFont && article) {
@@ -155,25 +152,18 @@ const { Content } = await entry.render();
 
     document.querySelectorAll('.bg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const bg = btn.dataset.bg;
-        const card = btn.dataset.card;
-        const text = btn.dataset.text;
-        document.body.style.backgroundColor = bg;
-        if (storyBox) storyBox.style.backgroundColor = card;
-        document.body.style.color = text;
-        if (storyBox) storyBox.style.color = text;
-        if (colorPicker) colorPicker.value = text;
-        localStorage.setItem('reader-bg', bg);
-        localStorage.setItem('reader-card', card);
-        localStorage.setItem('reader-text', text);
+        localStorage.removeItem('reader-custom-text');
+        if (article) article.style.color = '';
+        if (window.applySiteTheme) {
+          window.applySiteTheme(btn.dataset.theme);
+        }
       });
     });
 
     if (fontSelect) {
       fontSelect.addEventListener('change', (e) => {
-        const val = e.target.value;
-        if (article) article.style.fontFamily = val;
-        localStorage.setItem('reader-font', val);
+        if (article) article.style.fontFamily = e.target.value;
+        localStorage.setItem('reader-font', e.target.value);
       });
     }
 
@@ -201,13 +191,13 @@ const { Content } = await entry.render();
 
     if (colorPicker) {
       colorPicker.addEventListener('input', (e) => {
-        document.body.style.color = e.target.value;
-        if (storyBox) storyBox.style.color = e.target.value;
-        localStorage.setItem('reader-text', e.target.value);
+        if (article) article.style.color = e.target.value;
+        localStorage.setItem('reader-custom-text', e.target.value);
       });
     }
 
-    applySavedSettings();
+    applyReaderTextSettings();
   </script>
+
 
 </Layout>
