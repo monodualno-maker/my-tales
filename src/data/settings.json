@@ -16,33 +16,45 @@
   },
   "heroBlock": {
     "enabled": true,
-    "title": "🌟 Добро пожаловать в мир добрых сказок!",
-    "text": "Выбирайте любую историю перед сном или нажмите «Перемешать», чтобы найти сказку на сегодняшний вечер.",
-    "bgColor": "#ffffff",
-    "textColor": "#2d2a26",
-    "fontFamily": "system-ui, -apple-system, sans-serif",
-    "image": "",
-    "videoUrl": "",
     "linkText": "",
-    "linkUrl": ""
+    "text": "Выбирайте любую историю перед сном или нажмите «Перемешать», чтобы найти сказку на сегодняшний вечер.",
+    "fontFamily": "system-ui, -apple-system, sans-serif",
+    "videoUrl": "",
+    "linkUrl": "",
+    "textColor": "#2d2a26",
+    "title": "🌟 Добро пожаловать в мир добрых сказок!",
+    "image": "",
+    "bgColor": "#ffffff"
   },
   "menuItems": [
-    { "label": "Главная", "url": "/" },
-    { "label": "Все сказки (скоро)", "url": "#" },
-    { "label": "Для самых маленьких (скоро)", "url": "#" },
-    { "label": "О проекте (скоро)", "url": "#" }
+    {
+      "label": "Главная",
+      "url": "/"
+    },
+    {
+      "label": "Все сказки (скоро)",
+      "url": "#"
+    },
+    {
+      "label": "Для самых маленьких (скоро)",
+      "url": "#"
+    },
+    {
+      "label": "О проекте (скоро)",
+      "url": "#"
+    }
   ],
   "sidebarBlocks": [
     {
-      "title": "🌙 Привет, друг!",
-      "text": "Здесь собраны добрые авторские сказки, которые приятно почитать перед сном. Нажмите на любую историю, чтобы настроить удобный шрифт и ночной режим.",
-      "bgColor": "#ffffff",
-      "textColor": "#2d2a26",
-      "fontFamily": "system-ui, -apple-system, sans-serif",
-      "image": "",
-      "videoUrl": "",
       "linkText": "",
-      "linkUrl": ""
+      "text": "Здесь собраны добрые авторские сказки, которые приятно почитать перед сном. Нажмите на любую историю, чтобы настроить удобный шрифт и ночной режим.",
+      "fontFamily": "system-ui, -apple-system, sans-serif",
+      "videoUrl": "",
+      "linkUrl": "",
+      "textColor": "#2d2a26",
+      "title": "🌙 Привет, друг!",
+      "image": "",
+      "bgColor": "#d74f4f"
     }
   ],
   "footerGroup": {
