@@ -29,7 +29,7 @@ const titleSize = (settings.titleSize || 26) + 'px';
 const titleFont = settings.titleFont || 'Georgia, serif';
 const subtitleSize = (settings.subtitleSize || 14) + 'px';
 
-let bodyStyle = `background-color: ${siteBg}; color: ${siteText}; --bg-color: ${siteBg}; --text-color: ${siteText};`;
+let bodyStyle = `--bg-color: ${siteBg}; --text-color: ${siteText}; --card-bg: #ffffff; --surface-bg: rgba(255, 255, 255, 0.95);`;
 if (settings.bgType === 'image' && settings.bgImage) {
   bodyStyle += ` background-image: url('${settings.bgImage}'); background-size: cover; background-attachment: fixed; background-position: center;`;
 }
@@ -43,15 +43,15 @@ if (settings.bgType === 'image' && settings.bgImage) {
   <title>{title}</title>
   <style is:inline>
     :root {
-      --card-bg: #ffffff;
       --accent: #e89f54;
       --accent-hover: #d68b3e;
-      --muted: #7a7267;
-      --border: rgba(0, 0, 0, 0.08);
+      --border: rgba(128, 128, 128, 0.16);
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
       margin: 0;
       padding: 0;
       line-height: 1.5;
@@ -61,6 +61,10 @@ if (settings.bgType === 'image' && settings.bgImage) {
       position: relative;
       overflow-x: hidden;
       transition: background-color 0.3s, color 0.3s;
+    }
+    .card, .story-wrapper {
+      background-color: var(--card-bg) !important;
+      color: var(--text-color) !important;
     }
     .bg-anim-layer {
       position: fixed;
@@ -106,11 +110,11 @@ if (settings.bgType === 'image' && settings.bgImage) {
       100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
     }
     .site-header {
-      background: rgba(255, 255, 255, 0.95);
+      background: var(--surface-bg);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
       padding: 16px 24px;
       max-width: 1060px;
       width: calc(100% - 40px);
@@ -118,7 +122,8 @@ if (settings.bgType === 'image' && settings.bgImage) {
       position: sticky;
       top: 15px;
       z-index: 100;
-      color: #2d2a26;
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
     }
     .header-inner {
       display: flex;
@@ -146,7 +151,7 @@ if (settings.bgType === 'image' && settings.bgImage) {
     }
     .brand-subtitle {
       margin: 4px 0 0 0;
-      color: var(--muted);
+      opacity: 0.72;
     }
     .burger-btn {
       background: transparent;
@@ -162,9 +167,8 @@ if (settings.bgType === 'image' && settings.bgImage) {
       transition: 0.2s;
       flex-shrink: 0;
     }
-    .burger-btn:hover { background: rgba(0,0,0,0.05); }
+    .burger-btn:hover { background: rgba(128,128,128,0.12); }
     .burger-label { font-size: 0.95rem; font-weight: 600; }
-
     .menu-overlay {
       position: fixed;
       inset: 0;
@@ -178,14 +182,14 @@ if (settings.bgType === 'image' && settings.bgImage) {
     .drawer {
       position: fixed;
       top: 0;
-      right: -290px;
-      width: 290px;
+      right: -300px;
+      width: 300px;
       height: 100%;
-      background: #ffffff;
-      color: #2d2a26;
+      background: var(--card-bg);
+      color: var(--text-color);
       padding: 24px;
-      box-shadow: -5px 0 25px rgba(0,0,0,0.12);
-      transition: right 0.25s ease;
+      box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+      transition: right 0.25s ease, background-color 0.3s, color 0.3s;
       z-index: 201;
       display: flex;
       flex-direction: column;
@@ -196,20 +200,70 @@ if (settings.bgType === 'image' && settings.bgImage) {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
     }
-    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #555; padding: 0; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: inherit; opacity: 0.7; padding: 0; }
     .nav-links { display: flex; flex-direction: column; gap: 8px; }
     .nav-links a {
       text-decoration: none;
-      color: #2d2a26;
+      color: inherit;
       font-weight: 600;
       padding: 10px 14px;
       border-radius: 10px;
       transition: 0.2s;
     }
-    .nav-links a:hover { background: #fdf6ec; color: var(--accent-hover); }
+    .nav-links a:hover { background: rgba(232, 159, 84, 0.16); color: var(--accent); }
+
+    /* БЛОК ПЕРЕКЛЮЧЕНИЯ ТЕМ ВНИЗУ МЕНЮ */
+    .drawer-themes {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .drawer-themes-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.7;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .theme-choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(128, 128, 128, 0.08);
+      color: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+    }
+    .theme-choice-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .theme-choice-btn.active {
+      border: 2px solid var(--accent);
+      background: rgba(232, 159, 84, 0.15);
+    }
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(128,128,128,0.4);
+    }
+
     .container {
       max-width: 1100px;
       width: 100%;
@@ -250,8 +304,9 @@ if (settings.bgType === 'image' && settings.bgImage) {
     }
     .sidebar-btn:hover { background: var(--accent-hover); }
     .site-footer {
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--muted);
+      background: var(--surface-bg);
+      color: var(--text-color);
+      opacity: 0.85;
       border: 1px solid var(--border);
       border-radius: 16px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
@@ -263,8 +318,9 @@ if (settings.bgType === 'image' && settings.bgImage) {
       font-size: 0.9rem;
       position: relative;
       z-index: 1;
+      transition: background-color 0.3s, color 0.3s;
     }
-        @media (max-width: 840px) {
+    @media (max-width: 840px) {
       .site-header {
         position: static;
         width: calc(100% - 24px);
@@ -284,7 +340,6 @@ if (settings.bgType === 'image' && settings.bgImage) {
         padding: 16px;
       }
     }
-
   </style>
 </head>
 <body style={bodyStyle}>
@@ -323,6 +378,24 @@ if (settings.bgType === 'image' && settings.bgImage) {
         <a href={item.url}>{item.label}</a>
       ))}
     </nav>
+
+    <div class="drawer-themes">
+      <span class="drawer-themes-title">🎨 Оформление сайта</span>
+      <div class="theme-grid">
+        <button class="theme-choice-btn" data-theme="light">
+          <span class="theme-dot" style="background:#fdfbf7;"></span>Уютная
+        </button>
+        <button class="theme-choice-btn" data-theme="sepia">
+          <span class="theme-dot" style="background:#efe4ce;"></span>Книжная
+        </button>
+        <button class="theme-choice-btn" data-theme="dark">
+          <span class="theme-dot" style="background:#14161c;"></span>Ночная
+        </button>
+        <button class="theme-choice-btn" data-theme="forest">
+          <span class="theme-dot" style="background:#14241e;"></span>Лесная
+        </button>
+      </div>
+    </div>
   </aside>
 
   <div class="container">
@@ -375,6 +448,39 @@ if (settings.bgType === 'image' && settings.bgImage) {
     closeBtn.addEventListener('click', () => toggleMenu(false));
     overlay.addEventListener('click', () => toggleMenu(false));
 
+    // Темы оформления
+        const themes = {
+      light: { bg: '#fdfbf7', card: '#ffffff', surface: 'rgba(255, 255, 255, 0.95)', text: '#2d2a26' },
+      sepia: { bg: '#efe4ce', card: '#f8f1e3', surface: 'rgba(248, 241, 227, 0.95)', text: '#3b3126' },
+      dark:  { bg: '#14161c', card: '#1e212b', surface: 'rgba(30, 33, 43, 0.95)', text: '#e6e8ef' },
+      forest:{ bg: '#14241e', card: '#1d332b', surface: 'rgba(29, 51, 43, 0.95)', text: '#e3efe9' }
+    };
+
+    function applySiteTheme(themeKey) {
+      const t = themes[themeKey];
+      if (!t) return;
+      document.body.style.setProperty('--bg-color', t.bg);
+      document.body.style.setProperty('--card-bg', t.card);
+      document.body.style.setProperty('--surface-bg', t.surface);
+      document.body.style.setProperty('--text-color', t.text);
+      document.body.style.backgroundColor = t.bg;
+      document.body.style.color = t.text;
+
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === themeKey);
+      });
+      localStorage.setItem('site-theme', themeKey);
+    }
+
+    document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => applySiteTheme(btn.dataset.theme));
+    });
+
+    const savedSiteTheme = localStorage.getItem('site-theme');
+    if (savedSiteTheme && themes[savedSiteTheme]) {
+      applySiteTheme(savedSiteTheme);
+    }
+
     document.querySelectorAll('.embed-box').forEach(box => {
       const frame = document.createElement('iframe');
       frame.src = box.dataset.src;
@@ -406,4 +512,3 @@ if (settings.bgType === 'image' && settings.bgImage) {
   </script>
 </body>
 </html>
-
