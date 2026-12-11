@@ -25,7 +25,7 @@ collections:
     label: "Настройки и дизайн"
     files:
       - name: "general"
-        label: "Шапка, фон, сайдбары и футер"
+        label: "Шапка, фон, блоки и футер"
         file: "src/data/settings.json"
         fields:
           - { label: "Название сайта", name: "siteTitle", widget: "string" }
@@ -38,9 +38,31 @@ collections:
               - { label: "Книжный (с засечками)", value: "Georgia, serif" }
               - { label: "Современный (без засечек)", value: "system-ui, -apple-system, sans-serif" }
               - { label: "Сказочный", value: "'Comic Sans MS', 'Chalkboard SE', cursive" }
-          - { label: "Картинка логотипа (необязательно)", name: "logoImage", widget: "image", required: false }
+          - { label: "Картинка логотипа", name: "logoImage", widget: "image", required: false }
           - { label: "Слоган под названием", name: "siteSubtitle", widget: "string", required: false }
           - { label: "Размер слогана (px)", name: "subtitleSize", widget: "number", default: 14, min: 10, max: 30 }
+
+          - label: "Главный блок над случайными историями"
+            name: "heroBlock"
+            widget: "object"
+            fields:
+              - { label: "Показывать блок на главной", name: "enabled", widget: "boolean", default: true }
+              - { label: "Заголовок блока", name: "title", widget: "string", required: false }
+              - { label: "Текст блока", name: "text", widget: "text", required: false }
+              - { label: "Цвет фона блока", name: "bgColor", widget: "color", default: "#ffffff" }
+              - { label: "Цвет текста блока", name: "textColor", widget: "color", default: "#2d2a26" }
+              - label: "Шрифт блока"
+                name: "fontFamily"
+                widget: "select"
+                default: "system-ui, -apple-system, sans-serif"
+                options:
+                  - { label: "Современный", value: "system-ui, -apple-system, sans-serif" }
+                  - { label: "Книжный", value: "Georgia, serif" }
+                  - { label: "Сказочный", value: "'Comic Sans MS', 'Chalkboard SE', cursive" }
+              - { label: "Картинка в блоке", name: "image", widget: "image", required: false }
+              - { label: "Видео по URL (YouTube, RuTube или .mp4)", name: "videoUrl", widget: "string", required: false }
+              - { label: "Текст кнопки-ссылки", name: "linkText", widget: "string", required: false }
+              - { label: "Адрес ссылки (URL)", name: "linkUrl", widget: "string", required: false }
 
           - label: "Режим фона сайта"
             name: "bgType"
@@ -52,7 +74,7 @@ collections:
               - { label: "Фоновая анимация", value: "animation" }
           - { label: "Цвет фона сайта", name: "bgColor", widget: "color", default: "#fdfbf7" }
           - { label: "Основной цвет текста", name: "textColor", widget: "color", default: "#2d2a26" }
-          - { label: "Картинка фона (если выбран режим картинки)", name: "bgImage", widget: "image", required: false }
+          - { label: "Картинка фона", name: "bgImage", widget: "image", required: false }
           - label: "Выбор анимации фона"
             name: "bgAnimation"
             widget: "select"
@@ -69,7 +91,7 @@ collections:
               - { label: "Название пункта", name: "label", widget: "string" }
               - { label: "Ссылка", name: "url", widget: "string", default: "#" }
 
-          - label: "Блоки сайдбара (можно добавлять сколько угодно)"
+          - label: "Блоки сайдбара"
             name: "sidebarBlocks"
             widget: "list"
             fields:
@@ -86,7 +108,7 @@ collections:
                   - { label: "Книжный", value: "Georgia, serif" }
                   - { label: "Сказочный", value: "'Comic Sans MS', 'Chalkboard SE', cursive" }
               - { label: "Картинка в блоке", name: "image", widget: "image", required: false }
-              - { label: "Видео по URL (YouTube, RuTube, VK или .mp4)", name: "videoUrl", widget: "string", required: false }
+              - { label: "Видео по URL (YouTube, RuTube или .mp4)", name: "videoUrl", widget: "string", required: false }
               - { label: "Текст кнопки-ссылки", name: "linkText", widget: "string", required: false }
               - { label: "Адрес ссылки (URL)", name: "linkUrl", widget: "string", required: false }
 
