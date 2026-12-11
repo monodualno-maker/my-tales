@@ -2,43 +2,55 @@
   "siteTitle": "✨ Сказки на ночь",
   "titleSize": 26,
   "titleFont": "Georgia, serif",
+  "logoImage": "",
   "siteSubtitle": "Уютные короткие истории перед сном для малышей и родителей",
   "subtitleSize": 14,
-  "logoImage": "",
-  "bgType": "animation",
+  "heroBlock": {
+    "enabled": true,
+    "linkText": "",
+    "text": "Выбирайте любую историю перед сном или нажмите «Перемешать», чтобы найти сказку на сегодняшний вечер. }{уй",
+    "fontFamily": "system-ui, -apple-system, sans-serif",
+    "videoUrl": "",
+    "linkUrl": "",
+    "textColor": "#2d2a26",
+    "title": "🌟 Добро пожаловать в мир добрых сказок!",
+    "image": "",
+    "bgColor": "#ffffff"
+  },
+  "bgType": "color",
   "bgColor": "#fdfbf7",
   "textColor": "#2d2a26",
   "bgImage": "",
   "bgAnimation": "stars",
-  "heroBlock": {
-    "enabled": true,
-    "title": "🌟 Добро пожаловать в мир добрых сказок!",
-    "text": "Выбирайте любую историю перед сном или нажмите «Перемешать», чтобы найти сказку на сегодняшний вечер.",
-    "bgColor": "#ffffff",
-    "textColor": "#2d2a26",
-    "fontFamily": "system-ui, -apple-system, sans-serif",
-    "image": "",
-    "videoUrl": "",
-    "linkText": "",
-    "linkUrl": ""
-  },
   "menuItems": [
-    { "label": "Главная", "url": "/" },
-    { "label": "Все сказки (скоро)", "url": "#" },
-    { "label": "Для самых маленьких (скоро)", "url": "#" },
-    { "label": "О проекте (скоро)", "url": "#" }
+    {
+      "label": "Главная",
+      "url": "/"
+    },
+    {
+      "label": "Все сказки (скоро)",
+      "url": "#"
+    },
+    {
+      "label": "Для самых маленьких (скоро)",
+      "url": "#"
+    },
+    {
+      "label": "О проекте (скоро)",
+      "url": "#"
+    }
   ],
   "sidebarBlocks": [
     {
-      "title": "🌙 Привет, друг!",
-      "text": "Здесь собраны добрые авторские сказки, которые приятно почитать перед сном. Нажмите на любую историю, чтобы настроить удобный шрифт и ночной режим.",
-      "bgColor": "#ffffff",
-      "textColor": "#2d2a26",
-      "fontFamily": "system-ui, -apple-system, sans-serif",
-      "image": "",
-      "videoUrl": "",
       "linkText": "",
-      "linkUrl": ""
+      "text": "Здесь собраны добрые авторские сказки, которые приятно почитать перед сном. Нажмите на любую историю, чтобы настроить удобный шрифт и ночной режим.",
+      "fontFamily": "system-ui, -apple-system, sans-serif",
+      "videoUrl": "",
+      "linkUrl": "",
+      "textColor": "#2d2a26",
+      "title": "🌙 Привет, друг!",
+      "image": "",
+      "bgColor": "#ffffff"
     }
   ],
   "footerText": "© 2026 Сказки на ночь. Сделано с теплом для детей и родителей."
